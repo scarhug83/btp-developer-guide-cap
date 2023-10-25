@@ -141,7 +141,7 @@ xsuaa:
   serviceOfferingName: xsuaa
   servicePlanName: application
   parameters:
-    xsappname: incidents
+    xsappname: incident-management
     tenant-mode: dedicated
     oauth2-configuration:
       redirect-uris:
@@ -152,7 +152,7 @@ xsuaa:
 
 ```yaml
 backendDestinations:
-  incidents-srv-api:
+  inicdent-management-srv-api:
     service: srv
 ```
 **info**
@@ -182,3 +182,6 @@ The outcome of installation will look something like this:
 ![deployed app](./images/deployedapp.png)
 
 You have to [Assign Application Roles](https://developers.sap.com/tutorials/user-role-assignment.html) to be able to access the application via the URL.
+
+Next step, proceed to [Integrate with SAP Build Workzone](https://developers.sap.com/tutorials/integrate-with-work-zone.html) to access the application in launchpad.
+
