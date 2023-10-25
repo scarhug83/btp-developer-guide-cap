@@ -1,4 +1,4 @@
-# Deploy to Kyma
+# Option 2 - Deploy to Kyma
 
 ## Build the images
 
