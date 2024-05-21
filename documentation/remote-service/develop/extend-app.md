@@ -7,7 +7,7 @@
 
 ## Content
 
-1. If you are using cloud foundry open Business applicaiton studio for development and if you are using Kyma open Visual Studio Code for development.
+1. If you are using SAP BTP, Cloud Foundry runtime, open SAP Business Applicaiton Studio for development and if you are using SAP BTP, Kyma runtime, open Visual Studio Code for development.
 
 2. Navigate to the project's root folder of the Incident Management application. 
    
@@ -33,7 +33,7 @@
      ![upload API](./images/upload-api.png)
 
    * Select the *API_BUSINESS_PARTNER.edmx* file and upload it to your project folder.
-   * In the terminal, run the following command
+   * In the terminal, run the following command:
   
       ```bash
       cds import API_BUSINESS_PARTNER.edmx --as cds
@@ -44,7 +44,7 @@
    * Copy the *API_BUSINESS_PARTNER.edmx* file.
    * Navigate to the root folder of your project and paste the copied file.
 
-6. Change the conditions for the relationships between some entities. Open **srv/external/API_BUSINESS_PARTNER.cds**. Search for **entity API_BUSINESS_PARTNER.A_BusinessPartner**. Scroll down to the **to_BusinessPartnerAddress** section and replace it with the following:
+6. Change the conditions for the relationships between some of the entities. Open **srv/external/API_BUSINESS_PARTNER.cds**. Search for **entity API_BUSINESS_PARTNER.A_BusinessPartner**. Scroll down to the **to_BusinessPartnerAddress** section and replace it with the following:
 
     ```js
     to_BusinessPartnerAddress : Composition of many API_BUSINESS_PARTNER.A_BusinessPartnerAddress on to_BusinessPartnerAddress.BusinessPartner = BusinessPartner;
@@ -60,7 +60,7 @@
 
 8. Create a new file *remote.cds* in the *srv* folder.
 
-9. Copy the snippet to the newly created *remote.cds* file
+9. Copy the snippet to the newly created *remote.cds* file:
 
     ```js
     using { API_BUSINESS_PARTNER as S4 } from './external/API_BUSINESS_PARTNER';
@@ -91,9 +91,9 @@
     }
     ```
 
-10. Now add some buisness logic for reading and saving a business partner. 
+10. Add some buisness logic for reading and saving a business partner. 
    * Open the *srv/processor-service.js* file. 
-   * Set the `init` method to `async` 
+   * Set the `init` method to `async`:
   
       ```js
       async init() {
@@ -103,13 +103,13 @@
         return super.init();
       }
       ```
-   * Add a custom handler for READ of customers in the init() method 
+   * Add a custom handler for READ of customers in the init() method:
       
       ```js
       this.on('READ', 'Customers', (req) => this.onCustomerRead(req));
       ```
 
-  * Add the custom handler implementation after the init method
+  * Add the custom handler implementation after the init method:
       ```js
         async onCustomerRead(req) {
           console.log('>> delegating to S4 service...', req.query);
@@ -142,14 +142,14 @@
         }   
     ```
 
-*  Add a custom handler for CREATE, UPDATE, DELETE of incidents. Add this code snippet to the *init* method
+*  Add a custom handler for CREATE, UPDATE, DELETE of incidents. Add this code snippet to the *init* method:
 
     ```js
     this.on(['CREATE','UPDATE'], 'Incidents', (req, next) => this.onCustomerCache(req, next));
     this.S4bupa = await cds.connect.to('API_BUSINESS_PARTNER');
     this.remoteService = await cds.connect.to('RemoteService');
     ```
-* Add the custom handler after the *init* method
+* Add the custom handler after the *init* method:
 
   ```js
     async onCustomerCache(req, next) {
@@ -186,13 +186,13 @@
       }
     ```
 
-11. To run tests, navigate to `tests/test.js` and replace line no.3 with the code snippet below
+11. To run the tests, navigate to `tests/test.js` and replace line no.3 with the following code snippet:
 
     ```js
     const { GET, POST, DELETE, PATCH, expect } = cds.test(__dirname + '../../', '--with-mocks');
     ```
 
-    Now you can run tests by
+    Now you can run tests by using the following command: 
 
     ```sh
     npm run test
